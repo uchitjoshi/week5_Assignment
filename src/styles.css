@@ -1,0 +1,220 @@
+/* Resets default spacing and controls element sizing. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Sets the general font, background, and text color. */
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f6f5;
+  color: #222;
+}
+
+/* Centers the complete game interface on the page. */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+}
+
+/* Arranges the title and New Game button horizontally. */
+.header {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 25px;
+}
+
+/* Styles the game title. */
+.header h1 {
+  letter-spacing: 5px;
+  font-size: 28px;
+}
+
+/* Styles the New Game button. */
+.header button {
+  padding: 10px 15px;
+  background: #315c4c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Styles the game instructions. */
+.instructions {
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+/* Arranges the six game rows vertically. */
+.board {
+  display: grid;
+  gap: 7px;
+}
+
+/* Creates five columns for the letters in each row. */
+.board-row {
+  display: grid;
+  grid-template-columns: repeat(5, 55px);
+  gap: 7px;
+}
+
+/* Styles each individual letter tile. */
+.tile {
+  width: 55px;
+  height: 55px;
+  border: 2px solid #d3d6d4;
+  border-radius: 5px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  font-weight: bold;
+  background: white;
+  text-transform: uppercase;
+}
+
+/* Changes the border when a tile contains a letter. */
+.tile.filled {
+  border-color: #7c8981;
+}
+
+/* Green indicates a correct letter in the correct position. */
+.correct {
+  background: #538d68 !important;
+  border-color: #538d68 !important;
+  color: white !important;
+}
+
+/* Yellow indicates a correct letter in the wrong position. */
+.present {
+  background: #c9a64b !important;
+  border-color: #c9a64b !important;
+  color: white !important;
+}
+
+/* Gray indicates that the letter does not exist in the solution. */
+.absent {
+  background: #818985 !important;
+  border-color: #818985 !important;
+  color: white !important;
+}
+
+/* Styles the validation and instruction messages. */
+.message {
+  margin: 18px;
+  color: #555;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+/* Creates three horizontal rows for the virtual keyboard. */
+.keyboard {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Aligns the keyboard buttons in each row. */
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+}
+
+/* Styles the individual virtual keyboard buttons. */
+.key {
+  flex: 1;
+  height: 48px;
+  border: none;
+  border-radius: 5px;
+  background: #dfe5e1;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Gives Enter and Backspace buttons more width. */
+.key.wide {
+  flex: 1.5;
+  font-size: 10px;
+}
+
+/* Displays the number of attempts used. */
+.attempts {
+  margin-top: 15px;
+  color: #777;
+  font-size: 12px;
+}
+
+/* Creates the dark background behind the result modal. */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Styles the result message box. */
+.modal {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  width: 300px;
+}
+
+/* Adds spacing around the modal heading. */
+.modal h2 {
+  margin-bottom: 15px;
+}
+
+/* Highlights the hidden solution word. */
+.solution {
+  color: #315c4c;
+  letter-spacing: 4px;
+}
+
+/* Styles the Play Again button. */
+.restart-button {
+  margin-top: 20px;
+  padding: 12px 20px;
+  background: #315c4c;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* Adjusts the board and keyboard for smaller screens. */
+@media (max-width: 400px) {
+
+  /* Reduces the width of each tile on mobile devices. */
+  .board-row {
+    grid-template-columns: repeat(5, 48px);
+    gap: 5px;
+  }
+
+  /* Adjusts individual tile dimensions. */
+  .tile {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Reduces keyboard button height on smaller screens. */
+  .key {
+    height: 42px;
+  }
+
+}
